@@ -82,8 +82,10 @@ module "lambda" {
   priv_subnet_b_id       = module.vpc.priv_subnet_b_id
   sg_upload_lambda_id    = module.vpc.sg_upload_lambda_id
   sg_crop_lambda_id      = module.vpc.sg_crop_lambda_id
-  upload_lambda_zip      = data.archive_file.upload_lambda.output_path
-  crop_lambda_zip        = data.archive_file.crop_lambda.output_path
+  upload_lambda_zip         = data.archive_file.upload_lambda.output_path
+  upload_lambda_source_hash = data.archive_file.upload_lambda.output_base64sha256
+  crop_lambda_zip           = data.archive_file.crop_lambda.output_path
+  crop_lambda_source_hash   = data.archive_file.crop_lambda.output_base64sha256
 }
 
 module "api_gateway" {
