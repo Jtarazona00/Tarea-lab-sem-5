@@ -40,7 +40,17 @@ variable "upload_lambda_zip" {
   type        = string
 }
 
+variable "upload_lambda_source_hash" {
+  description = "output_base64sha256 from archive_file data source"
+  type        = string
+}
+
 variable "crop_lambda_zip" {
   description = "Path to crop lambda zip file"
+  type        = string
+}
+
+variable "crop_lambda_source_hash" {
+  description = "output_base64sha256 from archive_file data source"
   type        = string
 }

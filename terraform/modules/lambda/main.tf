@@ -4,7 +4,7 @@
 resource "aws_lambda_function" "upload" {
   function_name    = "image-processor-${var.env}-upload"
   filename         = var.upload_lambda_zip
-  source_code_hash = filebase64sha256(var.upload_lambda_zip)
+  source_code_hash = var.upload_lambda_source_hash
   handler          = "index.handler"
   runtime          = "nodejs20.x"
   memory_size      = 256
@@ -37,7 +37,7 @@ resource "aws_cloudwatch_log_group" "upload" {
 resource "aws_lambda_function" "crop" {
   function_name    = "image-processor-${var.env}-crop"
   filename         = var.crop_lambda_zip
-  source_code_hash = filebase64sha256(var.crop_lambda_zip)
+  source_code_hash = var.crop_lambda_source_hash
   handler          = "index.handler"
   runtime          = "nodejs20.x"
   memory_size      = 512
