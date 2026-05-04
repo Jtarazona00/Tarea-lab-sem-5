@@ -3,7 +3,7 @@
 ############################
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
-  enable_dns_resolution = true
+  enable_dns_support   = true
   enable_dns_hostnames = true
 
   tags = { Name = "image-processor-${var.env}-vpc" }
@@ -132,7 +132,7 @@ resource "aws_route_table_association" "priv_b" {
 # Security Groups
 ############################
 resource "aws_security_group" "upload_lambda" {
-  name        = "sg-upload-lambda-${var.env}"
+  name        = "upload-lambda-${var.env}"
   description = "SG for upload-lambda: no inbound, HTTPS outbound only"
   vpc_id      = aws_vpc.main.id
 
@@ -144,11 +144,11 @@ resource "aws_security_group" "upload_lambda" {
     description = "HTTPS to AWS services via VPC endpoints"
   }
 
-  tags = { Name = "sg-upload-lambda-${var.env}" }
+  tags = { Name = "upload-lambda-${var.env}" }
 }
 
 resource "aws_security_group" "crop_lambda" {
-  name        = "sg-crop-lambda-${var.env}"
+  name        = "crop-lambda-${var.env}"
   description = "SG for crop-lambda: no inbound, HTTPS outbound only"
   vpc_id      = aws_vpc.main.id
 
@@ -160,11 +160,11 @@ resource "aws_security_group" "crop_lambda" {
     description = "HTTPS to AWS services via VPC endpoints"
   }
 
-  tags = { Name = "sg-crop-lambda-${var.env}" }
+  tags = { Name = "crop-lambda-${var.env}" }
 }
 
 resource "aws_security_group" "vpce_sqs" {
-  name        = "sg-vpce-sqs-${var.env}"
+  name        = "vpce-sqs-${var.env}"
   description = "SG for SQS Interface VPC Endpoint"
   vpc_id      = aws_vpc.main.id
 
@@ -183,7 +183,7 @@ resource "aws_security_group" "vpce_sqs" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "sg-vpce-sqs-${var.env}" }
+  tags = { Name = "vpce-sqs-${var.env}" }
 }
 
 ############################
