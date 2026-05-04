@@ -1,0 +1,28 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/tfplan
+**/*.tfplan
+**/.terraformrc
+
+# Lambda build artifacts
+lambda/node_modules/
+lambda/upload/node_modules/
+lambda/crop/node_modules/
+lambda/*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets — never commit these
+*.pem
+*.key
+credentials
+.env
